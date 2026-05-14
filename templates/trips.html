@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trips - Transport System</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+<link href="{{ url_for('static', filename='css/beautiful.css') }}" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h4>Transport System</h4>
+
+    <a href="/dashboard">Dashboard</a>
+    <a href="/vehicles">Vehicles</a>
+    <a href="/drivers">Drivers</a>
+    <a href="/routes">Routes</a>
+    <a href="/trips"> Trips </a>
+    <a href="/bookings">Bookings</a>
+    <a href="/payments">Payments</a>
+    <a href="/expenses">Expenses</a>
+    <a href="/maintenance">Maintenance</a>
+    <a href="/reports">Reports</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main-content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Trip Management</h2>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-header bg-primary text-white">
+            Add New Trip
+        </div>
+
+        <div class="card-body">
+            <form method="POST" action="/add_trip">
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Trip No</label>
+                        <input type="text" name="trip_no" class="form-control" placeholder="Example: TRIP-001" required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Vehicle</label>
+                        <select name="vehicle_id" class="form-select" required>
+                            <option value="">Select Vehicle</option>
+
+                            {% for vehicle in vehicles %}
+                            <option value="{{ vehicle.id }}">
+                                {{ vehicle.vehicle_no }} - {{ vehicle.vehicle_type }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Driver</label>
+                        <select name="driver_id" class="form-select" required>
+                            <option value="">Select Driver</option>
+
+                            {% for driver in drivers %}
+                            <option value="{{ driver.id }}">
+                                {{ driver.driver_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Route</label>
+                        <select name="route_id" class="form-select" required>
+                            <option value="">Select Route</option>
+
+                            {% for route in routes %}
+                            <option value="{{ route.id }}">
+                                {{ route.route_name }} - {{ route.start_point }} to {{ route.end_point }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Trip Date</label>
+                        <input type="date" name="trip_date" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Departure Time</label>
+                        <input type="time" name="departure_time" class="form-control" required>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Arrival Time</label>
+                        <input type="time" name="arrival_time" class="form-control">
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Status</label>
+                        <select name="status" class="form-select">
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Started">Started</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Save Trip
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            Trip List
+        </div>
+
+        <div class="card-body table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Trip No</th>
+                        <th>Vehicle</th>
+                        <th>Driver</th>
+                        <th>Route</th>
+                        <th>Date</th>
+                        <th>Departure</th>
+                        <th>Arrival</th>
+                        <th>Status</th>
+                        <th width="160">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                  {% for trip in trips %}
+<tr data-trip-no="{{ trip.trip_no }}"
+    data-trip-date="{{ trip.trip_date }}"
+    data-departure-time="{{ trip.departure_time }}">
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ trip.trip_no }}</td>
+                        <td>{{ trip.vehicle_no if trip.vehicle_no else 'N/A' }}</td>
+                        <td>{{ trip.driver_name if trip.driver_name else 'N/A' }}</td>
+                        <td>
+                            {% if trip.route_name %}
+                                {{ trip.route_name }} <br>
+                                <small>{{ trip.start_point }} to {{ trip.end_point }}</small>
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+                        <td>{{ trip.trip_date }}</td>
+                        <td>{{ trip.departure_time }}</td>
+                        <td>{{ trip.arrival_time if trip.arrival_time else '-' }}</td>
+                        <td>
+                            {% if trip.status == 'Scheduled' %}
+                                <span class="badge bg-primary">Scheduled</span>
+                            {% elif trip.status == 'Started' %}
+                                <span class="badge bg-warning text-dark">Started</span>
+                            {% elif trip.status == 'Completed' %}
+                                <span class="badge bg-success">Completed</span>
+                            {% else %}
+                                <span class="badge bg-danger">Cancelled</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="/edit_trip/{{ trip.id }}" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="/delete_trip/{{ trip.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="10" class="text-center">No trips found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+<script>
+function checkTripDepartureTime() {
+    const rows = document.querySelectorAll("tr[data-trip-no]");
+
+    const now = new Date();
+
+    rows.forEach(row => {
+        const tripNo = row.getAttribute("data-trip-no");
+        const tripDate = row.getAttribute("data-trip-date");
+        const departureTime = row.getAttribute("data-departure-time");
+
+        if (!tripDate || !departureTime) {
+            return;
+        }
+
+        const tripDateTime = new Date(tripDate + "T" + departureTime);
+
+        const difference = tripDateTime - now;
+
+        if (difference <= 0 && difference > -60000) {
+            const alreadyShown = localStorage.getItem("trip_alert_" + tripNo);
+
+            if (!alreadyShown) {
+                alert("Bus ready hai. Ready ho jao! Trip No: " + tripNo);
+                localStorage.setItem("trip_alert_" + tripNo, "shown");
+            }
+        }
+    });
+}
+
+setInterval(checkTripDepartureTime, 10000);
+checkTripDepartureTime();
+</script>
+<script src="{{ url_for('static', filename='js/trip_alert.js') }}"></script>
+</body>
+</html>

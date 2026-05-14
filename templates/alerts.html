@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Alerts & Reminders</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/beautiful.css') }}" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h4><span>TMS</span> Transport</h4>
+
+    <a href="/dashboard">Dashboard</a>
+
+    {% if session.role == 'Admin' or session.role == 'Manager' %}
+        <a href="/vehicles">Vehicles</a>
+        <a href="/drivers">Drivers</a>
+        <a href="/routes">Routes</a>
+        <a href="/trips">Trips</a>
+    {% endif %}
+
+    <a href="/bookings">Bookings</a>
+    <a href="/payments">Payments</a>
+
+    {% if session.role == 'Admin' or session.role == 'Manager' %}
+        <a href="/fuel">Fuel</a>
+        <a href="/expenses">Expenses</a>
+        <a href="/maintenance">Maintenance</a>
+        <a href="/reports">Reports</a>
+        <a href="/alerts" class="active">Alerts</a>
+    {% endif %}
+
+    {% if session.role == 'Admin' %}
+        <a href="/users">Users</a>
+    {% endif %}
+
+    <a href="/logout" class="logout-link">Logout</a>
+
+</div>
+
+<div class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+            <h2>Alerts & Expiry Reminders</h2>
+            <p>Track upcoming expiries, maintenance schedules, and important operational alerts.</p>
+        </div>
+
+        <div class="role-badge">
+            {{ session.role }}
+        </div>
+
+    </div>
+
+    <!-- INSURANCE ALERTS -->
+
+    <div class="card-box mb-4">
+
+        <div class="section-title mb-4">
+            Vehicle Insurance Expiry (Within 30 Days)
+        </div>
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Vehicle No</th>
+                    <th>Vehicle Type</th>
+                    <th>Model</th>
+                    <th>Insurance Expiry</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for vehicle in insurance_alerts %}
+
+                <tr>
+
+                    <td>
+
+                        <span class="badge bg-primary">
+                            {{ vehicle.vehicle_no }}
+                        </span>
+
+                    </td>
+
+                    <td>{{ vehicle.vehicle_type }}</td>
+
+                    <td>{{ vehicle.model }}</td>
+
+                    <td>
+
+                        <span class="badge bg-danger">
+                            {{ vehicle.insurance_expiry }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- FITNESS ALERTS -->
+
+    <div class="card-box mb-4">
+
+        <div class="section-title mb-4">
+            Vehicle Fitness Expiry (Within 30 Days)
+        </div>
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Vehicle No</th>
+                    <th>Vehicle Type</th>
+                    <th>Model</th>
+                    <th>Fitness Expiry</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for vehicle in fitness_alerts %}
+
+                <tr>
+
+                    <td>
+
+                        <span class="badge bg-primary">
+                            {{ vehicle.vehicle_no }}
+                        </span>
+
+                    </td>
+
+                    <td>{{ vehicle.vehicle_type }}</td>
+
+                    <td>{{ vehicle.model }}</td>
+
+                    <td>
+
+                        <span class="badge bg-warning text-dark">
+                            {{ vehicle.fitness_expiry }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- LICENSE ALERTS -->
+
+    <div class="card-box mb-4">
+
+        <div class="section-title mb-4">
+            Driver License Expiry (Within 30 Days)
+        </div>
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Driver Name</th>
+                    <th>CNIC</th>
+                    <th>License No</th>
+                    <th>License Expiry</th>
+                    <th>Contact</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for driver in license_alerts %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            {{ driver.driver_name }}
+                        </strong>
+
+                    </td>
+
+                    <td>{{ driver.cnic }}</td>
+
+                    <td>{{ driver.license_no }}</td>
+
+                    <td>
+
+                        <span class="badge bg-danger">
+                            {{ driver.license_expiry }}
+                        </span>
+
+                    </td>
+
+                    <td>{{ driver.contact_no }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- SERVICE ALERTS -->
+
+    <div class="card-box">
+
+        <div class="section-title mb-4">
+            Maintenance Next Service (Within 30 Days)
+        </div>
+
+        <table class="table align-middle">
+
+            <thead>
+
+                <tr>
+
+                    <th>Maintenance No</th>
+                    <th>Vehicle No</th>
+                    <th>Maintenance Type</th>
+                    <th>Next Service Date</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for service in service_alerts %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            {{ service.maintenance_no }}
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-primary">
+                            {{ service.vehicle_no }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-info">
+                            {{ service.maintenance_type }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-success">
+                            {{ service.next_service_date }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

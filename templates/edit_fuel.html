@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Fuel</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f6fa;
+            font-family: Arial;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: #212529;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            padding-top: 20px;
+        }
+
+        .sidebar h4 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ddd;
+            padding: 12px 20px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h4>Transport System</h4>
+
+    <a href="/dashboard">Dashboard</a>
+    <a href="/vehicles">Vehicles</a>
+    <a href="/drivers">Drivers</a>
+    <a href="/routes">Routes</a>
+    <a href="/trips">Trips</a>
+    <a href="/bookings">Bookings</a>
+    <a href="/payments">Payments</a>
+    <a href="/fuel">Fuel</a>
+    <a href="#">Expenses</a>
+    <a href="#">Maintenance</a>
+    <a href="#">Reports</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="main-content">
+
+    <h3 class="mb-4">Edit Fuel Record</h3>
+
+    <form action="/edit_fuel/{{ fuel_record.id }}" method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Vehicle</label>
+            <select name="vehicle_id" class="form-control" required>
+                {% for vehicle in vehicles %}
+                <option value="{{ vehicle.id }}" {% if vehicle.id == fuel_record.vehicle_id %}selected{% endif %}>
+                    {{ vehicle.vehicle_no }} - {{ vehicle.vehicle_type }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Driver</label>
+            <select name="driver_id" class="form-control">
+                <option value="">Select Driver</option>
+
+                {% for driver in drivers %}
+                <option value="{{ driver.id }}" {% if driver.id == fuel_record.driver_id %}selected{% endif %}>
+                    {{ driver.driver_name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Fuel Date</label>
+            <input type="date" name="fuel_date" class="form-control" value="{{ fuel_record.fuel_date }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Fuel Type</label>
+            <select name="fuel_type" class="form-control" required>
+                <option value="Petrol" {% if fuel_record.fuel_type == 'Petrol' %}selected{% endif %}>Petrol</option>
+                <option value="Diesel" {% if fuel_record.fuel_type == 'Diesel' %}selected{% endif %}>Diesel</option>
+                <option value="CNG" {% if fuel_record.fuel_type == 'CNG' %}selected{% endif %}>CNG</option>
+                <option value="LPG" {% if fuel_record.fuel_type == 'LPG' %}selected{% endif %}>LPG</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Liters</label>
+            <input type="number" step="0.01" name="liters" id="liters" class="form-control" value="{{ fuel_record.liters }}" onkeyup="calculateTotal()" onchange="calculateTotal()" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Rate Per Liter</label>
+            <input type="number" step="0.01" name="rate_per_liter" id="rate_per_liter" class="form-control" value="{{ fuel_record.rate_per_liter }}" onkeyup="calculateTotal()" onchange="calculateTotal()" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Total Amount</label>
+            <input type="text" id="total_amount" class="form-control" value="{{ fuel_record.total_amount }}" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Odometer Reading</label>
+            <input type="text" name="odometer_reading" class="form-control" value="{{ fuel_record.odometer_reading }}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Remarks</label>
+            <textarea name="remarks" class="form-control" rows="3">{{ fuel_record.remarks }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Update Fuel Record
+        </button>
+
+        <a href="/fuel" class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+
+</div>
+
+<script>
+function calculateTotal() {
+    let liters = parseFloat(document.getElementById("liters").value) || 0;
+    let rate = parseFloat(document.getElementById("rate_per_liter").value) || 0;
+    let total = liters * rate;
+
+    document.getElementById("total_amount").value = total.toFixed(2);
+}
+</script>
+
+</body>
+</html>

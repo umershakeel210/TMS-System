@@ -1,0 +1,468 @@
+:root {
+    --sidebar: #0b1220;
+    --sidebar-soft: #111827;
+    --sidebar-hover: #1e293b;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --accent: #14b8a6;
+    --body-bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #dc2626;
+    --warning: #f59e0b;
+    --success: #16a34a;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--body-bg);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 270px;
+    height: 100vh;
+    background: var(--sidebar);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 22px 16px;
+    overflow-y: auto;
+    box-shadow: 8px 0 24px rgba(15, 23, 42, 0.18);
+    z-index: 1000;
+}
+
+.sidebar h4 {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: left;
+    padding: 0 12px 22px;
+    margin: 0 0 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar h4::before {
+    content: "🚍";
+    margin-right: 8px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.22s ease;
+}
+
+.sidebar a:hover {
+    background: var(--sidebar-hover);
+    color: #ffffff;
+    transform: translateX(3px);
+}
+
+.sidebar a[href="/dashboard"]::before { content: "📊"; margin-right: 10px; }
+.sidebar a[href="/vehicles"]::before { content: "🚐"; margin-right: 10px; }
+.sidebar a[href="/drivers"]::before { content: "👨‍✈️"; margin-right: 10px; }
+.sidebar a[href="/routes"]::before { content: "🗺️"; margin-right: 10px; }
+.sidebar a[href="/trips"]::before { content: "🧭"; margin-right: 10px; }
+.sidebar a[href="/bookings"]::before { content: "🎫"; margin-right: 10px; }
+.sidebar a[href="/payments"]::before { content: "💳"; margin-right: 10px; }
+.sidebar a[href="/fuel"]::before { content: "⛽"; margin-right: 10px; }
+.sidebar a[href="/expenses"]::before { content: "💼"; margin-right: 10px; }
+.sidebar a[href="/maintenance"]::before { content: "🛠️"; margin-right: 10px; }
+.sidebar a[href="/reports"]::before { content: "📈"; margin-right: 10px; }
+.sidebar a[href="/alerts"]::before { content: "🔔"; margin-right: 10px; }
+.sidebar a[href="/users"]::before { content: "👥"; margin-right: 10px; }
+.sidebar a[href="/logout"]::before { content: "🚪"; margin-right: 10px; }
+
+.sidebar a[href="/logout"] {
+    margin-top: 18px;
+    color: #fecaca;
+}
+
+.sidebar a[href="/logout"]:hover {
+    background: rgba(220, 38, 38, 0.16);
+    color: #ffffff;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content,
+.container {
+    margin-left: 290px !important;
+    padding: 28px !important;
+    max-width: calc(100% - 290px) !important;
+}
+
+h1, h2, h3 {
+    color: var(--text);
+    font-weight: 800;
+}
+
+h3 {
+    margin-bottom: 22px;
+}
+
+/* Top header area */
+.d-flex.justify-content-between,
+.topbar {
+    background: var(--card-bg);
+    padding: 18px 22px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+    margin-bottom: 22px !important;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card-box,
+form {
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+/* Dashboard cards */
+.dashboard-card,
+.report-card {
+    border-radius: 18px;
+    padding: 24px;
+    min-height: 132px;
+    color: #ffffff;
+    box-shadow: var(--shadow);
+    transition: 0.22s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-card:hover,
+.report-card:hover {
+    transform: translateY(-4px);
+}
+
+.dashboard-card h5,
+.report-card h5 {
+    font-size: 15px;
+    font-weight: 600;
+    opacity: 0.92;
+}
+
+.dashboard-card h2,
+.dashboard-card h3,
+.report-card h2,
+.report-card h3 {
+    color: #ffffff;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+/* Professional card colors */
+.bg-primary {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+}
+
+.bg-success {
+    background: linear-gradient(135deg, #059669, #047857) !important;
+}
+
+.bg-warning {
+    background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+}
+
+.bg-danger {
+    background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+}
+
+.bg-dark {
+    background: linear-gradient(135deg, #111827, #334155) !important;
+}
+
+.bg-secondary {
+    background: linear-gradient(135deg, #475569, #334155) !important;
+}
+
+.bg-info {
+    background: linear-gradient(135deg, #0891b2, #0e7490) !important;
+}
+
+/* =========================
+   TABLES
+========================= */
+
+.table {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.table thead,
+.table-dark {
+    background: #111827 !important;
+    color: #ffffff !important;
+}
+
+.table th {
+    padding: 14px;
+    font-size: 14px;
+    border: none !important;
+    white-space: nowrap;
+}
+
+.table td {
+    padding: 13px 14px;
+    vertical-align: middle;
+    font-size: 14px;
+    border-color: var(--border) !important;
+}
+
+.table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+label,
+.form-label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 7px;
+}
+
+.booking-table {
+    border-collapse: separate;
+    border-spacing: 0 14px;
+}
+
+.booking-table thead th {
+    border: none;
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 600;
+    padding-bottom: 14px;
+}
+
+.booking-table tbody tr {
+    background: #ffffff;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    border-radius: 14px;
+}
+
+.booking-table tbody td {
+    padding: 18px 14px;
+    vertical-align: middle;
+    border-top: none !important;
+}
+
+.trip-badge {
+    background: #2563eb;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.seat-badge {
+    width: 34px;
+    height: 34px;
+    background: #1e293b;
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-booked {
+    background: #059669;
+    color: white;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-completed {
+    background: #2563eb;
+    color: white;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-cancelled {
+    background: #dc2626;
+    color: white;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-ticket,
+.btn-edit,
+.btn-delete {
+    padding: 8px 14px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-ticket {
+    background: #16a34a;
+}
+
+.btn-edit {
+    background: #f59e0b;
+}
+
+.btn-delete {
+    background: #dc2626;
+}
+
+.btn-ticket:hover,
+.btn-edit:hover,
+.btn-delete:hover {
+    opacity: 0.9;
+    color: white;
+}
+.form-control,
+.form-select,
+select,
+input,
+textarea {
+    border-radius: 10px !important;
+    padding: 10px 12px !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+}
+
+.form-control:focus,
+.form-select:focus,
+select:focus,
+input:focus,
+textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.13) !important;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-weight: 600;
+    border: none !important;
+    transition: 0.22s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
+}
+
+.btn-primary {
+    background: var(--primary) !important;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark) !important;
+}
+
+.btn-success {
+    background: var(--success) !important;
+}
+
+.btn-warning {
+    background: var(--warning) !important;
+    color: #111827 !important;
+}
+
+.btn-danger {
+    background: var(--danger) !important;
+}
+
+.btn-secondary {
+    background: #475569 !important;
+}
+
+/* =========================
+   MISC
+========================= */
+
+.badge {
+    border-radius: 999px;
+    padding: 8px 12px;
+}
+
+.alert {
+    border-radius: 14px;
+    border: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.ticket-box,
+.receipt-box {
+    background: #ffffff;
+    border-radius: 18px !important;
+    box-shadow: var(--shadow);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 230px;
+    }
+
+    .main-content,
+    .container {
+        margin-left: 250px !important;
+        max-width: calc(100% - 250px) !important;
+        padding: 20px !important;
+    }
+}
